@@ -215,18 +215,29 @@ namespace Gemserk.BitmaskTypes.Editor
                 },
                 // ReturnType = new CodeTypeReference(typeof(void))
             };
-
+            
             asset.types.ForEach(t =>
             {
-               //  new CodeConditionStatement(new CodeExpression(), new CodeSnippetStatement());
-               if (t is IntTypeAsset)
-               {
-                   getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & (1 << {t.name})) == (1 << {t.name})) collection.Add(nameof({t.name}))"));
-               } else if (t is BitmaskTypeAsset b)
-               {
-                   getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & {t.name}) == {t.name}) collection.Add(nameof({t.name}))"));
-               }
-                
+                if (asset.isBitmask)
+                {
+                    if (t is IntTypeAsset)
+                    {
+                        getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & (1 << {t.name})) == (1 << {t.name})) collection.Add(nameof({t.name}))"));
+                    } else if (t is BitmaskTypeAsset b)
+                    {
+                        getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & {t.name}) == {t.name}) collection.Add(nameof({t.name}))"));
+                    }
+                }
+                else
+                {
+                    if (t is IntTypeAsset)
+                    {
+                        getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if (mask == {t.name}) collection.Add(nameof({t.name}))"));
+                    } else if (t is BitmaskTypeAsset b)
+                    {
+                        getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & {t.name}) == {t.name}) collection.Add(nameof({t.name}))"));
+                    }
+                }
             });
             
             targetClass.Members.Add(getNamesStaticMethod);

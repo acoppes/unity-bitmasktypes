@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5013196ff02a4fc6b87cca0033f44bab, type: 3}
+  m_Name: ArmorTypes
+  m_EditorClassIdentifier: 
+  types:
+  - {fileID: 11400000, guid: 898a0e5d261c9d04c8a9025427de861b, type: 2}
+  - {fileID: 11400000, guid: 1c861ab36736b6248977fdae06c4c5ad, type: 2}
+  generateCode: 1
+  className: ArmorTypes
+  namespaceName: Gemserk.Examples
+  outputFolder: Gemserk.ExamplesCore
+  partialClass: 1
+  appendGeneratedToFileName: 1
+  isBitmask: 0
+  autoAssignedValues: 0

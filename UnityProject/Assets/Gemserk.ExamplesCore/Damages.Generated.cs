@@ -23,6 +23,8 @@ namespace Gemserk.Examples
         
         public static int Poison = 1 << 3;
         
+        public const int TOTAL_TYPES = 4;
+        
         public static string ValueToName(int value)
         {
             if (value == Melee) return nameof(Melee);
