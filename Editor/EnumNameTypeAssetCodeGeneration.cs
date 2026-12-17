@@ -203,7 +203,7 @@ namespace Gemserk.BitmaskTypes.Editor
             nameOfValueStaticMethod.Statements.Add(new CodeSnippetExpression("return null"));
             
             targetClass.Members.Add(nameOfValueStaticMethod);
-            
+
             var getNamesStaticMethod = new CodeMemberMethod()
             {
                 Name = "GetNames",
@@ -218,25 +218,12 @@ namespace Gemserk.BitmaskTypes.Editor
             
             asset.types.ForEach(t =>
             {
-                if (asset.isBitmask)
+                if (t is IntTypeAsset)
                 {
-                    if (t is IntTypeAsset)
-                    {
-                        getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & (1 << {t.name})) == (1 << {t.name})) collection.Add(nameof({t.name}))"));
-                    } else if (t is BitmaskTypeAsset b)
-                    {
-                        getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & {t.name}) == {t.name}) collection.Add(nameof({t.name}))"));
-                    }
-                }
-                else
+                    getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & (1 << {t.name})) == (1 << {t.name})) collection.Add(nameof({t.name}))"));
+                } else if (t is BitmaskTypeAsset b)
                 {
-                    if (t is IntTypeAsset)
-                    {
-                        getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if (mask == {t.name}) collection.Add(nameof({t.name}))"));
-                    } else if (t is BitmaskTypeAsset b)
-                    {
-                        getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & {t.name}) == {t.name}) collection.Add(nameof({t.name}))"));
-                    }
+                    getNamesStaticMethod.Statements.Add(new CodeSnippetExpression($"if ((mask & {t.name}) == {t.name}) collection.Add(nameof({t.name}))"));
                 }
             });
             
