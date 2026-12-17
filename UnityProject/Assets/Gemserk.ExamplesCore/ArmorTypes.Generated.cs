@@ -30,8 +30,8 @@ namespace Gemserk.Examples
         
         public static void GetNames(int mask, System.Collections.Generic.ICollection<string> collection)
         {
-            if (mask == Armor_Normal) collection.Add(nameof(Armor_Normal));
-            if (mask == Armor_Poison) collection.Add(nameof(Armor_Poison));
+            if ((mask & (1 << Armor_Normal)) == (1 << Armor_Normal)) collection.Add(nameof(Armor_Normal));
+            if ((mask & (1 << Armor_Poison)) == (1 << Armor_Poison)) collection.Add(nameof(Armor_Poison));
         }
     }
 }

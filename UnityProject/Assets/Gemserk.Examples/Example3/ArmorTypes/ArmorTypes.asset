@@ -22,4 +22,4 @@ MonoBehaviour:
   partialClass: 1
   appendGeneratedToFileName: 1
   isBitmask: 0
-  autoAssignedValues: 0
+  autoAssignedValues: 1
